@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  banco-postgres:
+    image: postgres:15
+    container_name: meu_banco_seguro
+    environment:
+      POSTGRES_USER: gabriel
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: sistema_vendas
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_do_banco:/var/lib/postgresql/data
+
+volumes:
+  dados_do_banco:
